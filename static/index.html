@@ -3,1537 +3,1067 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bill Shock AI</title>
+  <title>Bill Shock AI — Demand Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#022448',
+            'on-primary': '#FFFFFF',
+            'primary-container': '#1E3A5F',
+            'on-primary-container': '#D5E3FF',
+            'secondary': '#515F74',
+            'on-secondary': '#FFFFFF',
+            'secondary-container': '#D5E3FC',
+            'on-secondary-container': '#0D1C2E',
+            'error': '#B91C1C',
+            'on-error': '#FFFFFF',
+            'error-container': '#FFDAD6',
+            'on-error-container': '#93000B',
+            'error-tint': '#FFEDEA',
+            'on-error-tint': '#690005',
+            'success': '#006D30',
+            'on-success': '#FFFFFF',
+            'success-container': '#C5FFCA',
+            'on-success-container': '#00210A',
+            'success-tint': '#F6FFF2',
+            'on-success-tint': '#003916',
+            'warning': '#9B4500',
+            'on-warning': '#FFFFFF',
+            'warning-container': '#FFDBCA',
+            'on-warning-container': '#331200',
+            'background': '#FAF9FC',
+            'on-background': '#1A1C1E',
+            'surface': '#FAF9FC',
+            'surface-container-lowest': '#FFFFFF',
+            'surface-container-low': '#F4F3F7',
+            'surface-container': '#EEEDF1',
+            'surface-container-high': '#E9E7EB',
+            'surface-container-highest': '#E3E2E6',
+            'on-surface': '#1A1C1E',
+            'surface-variant': '#E0E2EB',
+            'on-surface-variant': '#43474E',
+            'outline': '#74777F',
+            'outline-variant': '#C4C6CF',
+          },
+          borderRadius: {
+            'sm': '4px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '24px',
+            'page-margin': '16px',
+          },
+          fontFamily: {
+            'display': ['"Archivo"', 'sans-serif'],
+            'headline': ['"Archivo"', 'sans-serif'],
+            'title': ['"Archivo"', 'sans-serif'],
+            'body': ['"PT Sans"', '"Noto Sans Telugu"', '"Nirmala UI"', '"Noto Sans Devanagari"', 'sans-serif'],
+            'label': ['"PT Sans"', '"Noto Sans Telugu"', '"Nirmala UI"', '"Noto Sans Devanagari"', 'sans-serif'],
+            'mono': ['"PT Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+            'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+            'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '700' }],
+            'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+          },
+          transitionDuration: {
+            'state-change': '120ms',
+            'panel-toggle': '200ms',
+          },
+          transitionTimingFunction: {
+            'state-change': 'ease-out',
+            'panel-toggle': 'cubic-bezier(0.2, 0, 0, 1)',
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=PT+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #f6f8fb;
-      --surface: #ffffff;
-      --surface-subtle: #f8fafc;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-
-      /* One main brand colour: Deep Indigo-Blue */
-      --brand: #1d4ed8;
-      --brand-hover: #1e40af;
-      --brand-soft: #eff6ff;
-      --brand-border: #bfdbfe;
-
-      /* Red strictly for warnings / over limit */
-      --danger: #dc2626;
-      --danger-text: #991b1b;
-      --danger-soft: #fef2f2;
-      --danger-border: #fecaca;
-
-      /* Green strictly for safe / after move */
-      --safe: #15803d;
-      --safe-bar: #16a34a;
-      --safe-text: #166534;
-      --safe-soft: #f0fdf4;
-      --safe-border: #bbf7d0;
-
-      --radius: 14px;
-      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.03);
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Telugu", "Nirmala UI", "Gautami", "Noto Sans Devanagari", Arial, sans-serif;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 20px 16px 56px;
-    }
-
-    /* Header */
-    .app-header {
-      margin-bottom: 18px;
-    }
-
-    .brand-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-mark {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: var(--brand);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .app-header h1 {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text);
-    }
-
-    .tagline {
-      margin: 6px 0 0;
-      font-size: 1rem;
-      color: var(--muted);
-    }
-
-    .how-it-works {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 10px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--muted);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .how-it-works strong {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .how-sep {
-      color: var(--border-strong);
-      font-weight: 700;
-    }
-
-    /* Shared card */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .card-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .card h2 {
-      margin: 0;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .card-subtitle {
-      margin: 2px 0 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    /* Pills & Badges */
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .pill-brand {
-      background: var(--brand-soft);
-      color: var(--brand);
-      border: 1px solid var(--brand-border);
-    }
-
-    .pill-neutral {
-      background: var(--surface-subtle);
-      color: var(--muted);
-      border: 1px solid var(--border);
-    }
-
-    .pill-danger {
-      background: var(--danger-soft);
-      color: var(--danger-text);
-      border: 1px solid var(--danger-border);
-    }
-
-    .pill-safe {
-      background: var(--safe-soft);
-      color: var(--safe-text);
-      border: 1px solid var(--safe-border);
-    }
-
-    /* Controls & Collapsible Settings */
-    .controls-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    button,
-    .file-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      min-height: 44px;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-    }
-
-    .btn-primary {
-      background: var(--brand);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--brand-hover);
-    }
-
-    .btn-secondary,
-    .file-btn {
-      background: var(--surface);
-      color: var(--text);
-      border-color: var(--border-strong);
-    }
-
-    .btn-secondary:hover,
-    .file-btn:hover {
-      background: var(--surface-subtle);
-      border-color: var(--brand);
-      color: var(--brand);
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    #csv-input {
-      display: none;
-    }
-
-    .file-meta {
-      margin: 10px 0 0;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .settings-panel {
-      margin-top: 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-subtle);
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
       overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
     }
-
-    .settings-panel summary {
-      list-style: none;
-      cursor: pointer;
-      padding: 11px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--text);
-      user-select: none;
+    [hidden] { display: none !important; }
+    .indic-text {
+      line-height: 1.85 !important;
+      font-size: 16.5px !important;
     }
-
-    .settings-panel summary:focus {
-      outline: none;
-    }
-
-    .settings-panel summary:focus-visible,
-    button:focus-visible,
-    .file-btn:focus-visible {
-      outline: 2px solid var(--brand);
-      outline-offset: 2px;
-    }
-
-    .settings-panel summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .settings-summary-left {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .settings-chevron {
-      display: inline-block;
-      transition: transform 0.15s ease;
-      color: var(--muted);
-      font-size: 0.78rem;
-    }
-
-    .settings-panel[open] .settings-chevron {
-      transform: rotate(90deg);
-    }
-
-    .settings-summary-vals {
-      font-weight: 500;
-      color: var(--muted);
-      font-size: 0.83rem;
-    }
-
-    .settings-body {
-      padding: 14px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-    }
-
-    .settings-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    @media (min-width: 680px) {
-      .settings-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 5px;
-    }
-
-    .field input {
-      width: 100%;
-      min-height: 42px;
-      padding: 8px 10px;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--text);
-      background: #ffffff;
-    }
-
-    .field input:focus {
-      outline: 2px solid var(--brand-border);
-      border-color: var(--brand);
-    }
-
-    .settings-actions {
-      margin-top: 12px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    /* Error banner */
-    .error-banner {
-      display: none;
-      background: var(--danger-soft);
-      border: 1px solid var(--danger-border);
-      border-left: 4px solid var(--danger);
-      color: var(--danger-text);
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      font-size: 0.92rem;
-      font-weight: 500;
-    }
-
-    .error-banner.visible {
-      display: block;
-    }
-
-    /* Results container */
-    #results {
-      display: none;
-    }
-
-    #results.visible {
-      display: block;
-    }
-
-    .context-strip {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    /* Four Large KPI Cards */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 720px) {
-      .kpi-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 118px;
-    }
-
-    .kpi-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-    }
-
-    .kpi-value {
-      margin: 8px 0 4px;
-      font-size: 1.65rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      color: var(--text);
-    }
-
-    .kpi-sub {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .kpi-card.is-danger {
-      background: var(--danger-soft);
-      border-color: var(--danger-border);
-    }
-
-    .kpi-card.is-danger .kpi-value {
-      color: var(--danger-text);
-    }
-
-    .kpi-card.is-safe {
-      background: var(--safe-soft);
-      border-color: var(--safe-border);
-    }
-
-    .kpi-card.is-safe .kpi-value {
-      color: var(--safe-text);
-    }
-
-    /* Prominent Action Card */
-    .action-card {
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 16px;
-      background: var(--brand-soft);
-      border: 1.5px solid var(--brand-border);
-      border-left: 6px solid var(--brand);
-      box-shadow: var(--shadow);
-    }
-
-    .action-card.is-danger {
-      background: var(--danger-soft);
-      border-color: var(--danger-border);
-      border-left-color: var(--danger);
-    }
-
-    .action-card.is-safe {
-      background: var(--safe-soft);
-      border-color: var(--safe-border);
-      border-left-color: var(--safe);
-    }
-
-    .action-eyebrow {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--brand);
-      margin-bottom: 6px;
-    }
-
-    .action-card.is-danger .action-eyebrow {
-      color: var(--danger-text);
-    }
-
-    .action-card.is-safe .action-eyebrow {
-      color: var(--safe-text);
-    }
-
-    .action-title {
-      margin: 0;
-      font-size: 1.35rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      line-height: 1.25;
-    }
-
-    .action-metrics {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .action-detail {
-      margin: 10px 0 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-
-    /* Load Chart */
-    .chart-scroll {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    #load-chart {
-      width: 100%;
-      min-width: 520px;
-      height: auto;
-      display: block;
-    }
-
-    .chart-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 10px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 3px;
-      display: inline-block;
-    }
-
-    .swatch-line {
-      width: 18px;
-      height: 0;
-      border-top: 2px dashed var(--danger);
-      display: inline-block;
-    }
-
-    .block-inspect {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.86rem;
-      color: var(--text);
-    }
-
-    .peak-machines-wrap {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    .peak-machines-label {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .machine-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .machine-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 0.86rem;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      color: var(--text);
-    }
-
-    .machine-chip.is-new {
-      background: var(--danger-soft);
-      border-color: var(--danger-border);
-      color: var(--danger-text);
-      font-weight: 600;
-    }
-
-    /* Gemini Card */
-    .lang-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .lang-btn {
-      min-height: 40px;
-      padding: 6px 16px;
-      border-radius: 999px;
-      background: var(--surface-subtle);
-      color: var(--text);
-      border: 1px solid var(--border-strong);
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .lang-btn:hover {
-      border-color: var(--brand);
-      color: var(--brand);
-    }
-
-    .lang-btn.active {
-      background: var(--brand);
-      color: #ffffff;
-      border-color: var(--brand);
-    }
-
-    .ai-box {
-      padding: 15px 16px;
-      border-radius: 10px;
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      font-size: 0.98rem;
-      line-height: 1.65;
-      color: var(--text);
-      white-space: pre-wrap;
-      min-height: 68px;
-    }
-
-    .ai-box.lang-indic {
-      font-size: 1.06rem;
-      line-height: 1.9;
-    }
-
-    .loading-row {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
-
-    .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2.5px solid var(--brand-border);
-      border-top-color: var(--brand);
-      border-radius: 50%;
-      animation: spin 0.75s linear infinite;
-      flex-shrink: 0;
-    }
-
     @keyframes spin {
       to { transform: rotate(360deg); }
     }
-
-    .ai-notice {
-      display: none;
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      background: var(--danger-soft);
-      border: 1px solid var(--danger-border);
-      color: var(--danger-text);
-      font-size: 0.85rem;
-    }
-
-    .ai-notice.visible {
-      display: block;
-    }
-
-    .ask-form {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .ask-form input {
-      flex: 1;
-      min-width: 0;
-      min-height: 44px;
-      padding: 10px 12px;
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--text);
-      background: #ffffff;
-    }
-
-    .ask-form input:focus {
-      outline: 2px solid var(--brand-border);
-      border-color: var(--brand);
-    }
-
-    .ask-form button {
-      flex: 0 0 auto;
-    }
-
-    /* Mobile tweaks */
-    @media (max-width: 520px) {
-      .container {
-        padding: 14px 12px 44px;
-      }
-
-      .app-header h1 {
-        font-size: 1.38rem;
-      }
-
-      .tagline {
-        font-size: 0.94rem;
-      }
-
-      .controls-row .btn-primary,
-      .controls-row .file-btn {
-        flex: 1 1 100%;
-      }
-
-      .kpi-card {
-        padding: 14px 12px;
-        min-height: 106px;
-      }
-
-      .kpi-value {
-        font-size: 1.35rem;
-      }
-
-      .action-title {
-        font-size: 1.15rem;
-      }
-
-      .ask-form {
-        flex-direction: column;
-      }
-
-      .ask-form button {
-        width: 100%;
-      }
+    .ai-spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid #D5E3FF;
+      border-top-color: #022448;
+      border-radius: 9999px;
+      animation: spin 0.75s linear infinite;
+      display: inline-block;
+      flex-shrink: 0;
     }
   </style>
 </head>
-<body>
-  <div class="container">
-    <header class="app-header">
-      <div class="brand-row">
-        <div class="brand-title">
-          <span class="brand-mark" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M13 2 3 14h7l-1 8 10-12h-7l1-8z" />
-            </svg>
-          </span>
-          <h1>Bill Shock AI</h1>
-        </div>
-        <span class="pill pill-neutral">Rice Mill Demand Checker</span>
-      </div>
-      <p class="tagline">See the demand peak and know what to do before it raises your bill.</p>
-      <div class="how-it-works" aria-label="How it works">
-        <strong>How it works:</strong>
-        <span>Code calculates</span>
-        <span class="how-sep" aria-hidden="true">&rarr;</span>
-        <span>Gemini explains</span>
-        <span class="how-sep" aria-hidden="true">&rarr;</span>
-        <span>Operator decides</span>
-      </div>
-    </header>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen w-full bg-surface">
+    <div class="mx-auto w-full max-w-[960px] px-page-margin sm:px-gutter-lg py-gutter-md sm:py-gutter-lg flex flex-col gap-gutter-md sm:gap-section">
 
-    <section class="card" aria-label="Data input and tariff settings">
-      <div class="controls-row">
-        <button id="btn-sample" class="btn-primary" type="button">Load Sample Data</button>
-        <label class="file-btn" for="csv-input">Upload CSV File</label>
-        <input id="csv-input" type="file" accept=".csv,text/csv" />
-      </div>
-      <p id="file-status" class="file-meta">
-        CSV format: <code>time,machine,kw</code> (15-minute blocks). Click <strong>Load Sample Data</strong> to try a rice mill shift.
-      </p>
-
-      <details id="settings-panel" class="settings-panel">
-        <summary>
-          <span class="settings-summary-left">
-            <span class="settings-chevron" aria-hidden="true">&#9654;</span>
-            <span>Tariff Settings</span>
-            <span id="settings-summary-vals" class="settings-summary-vals">100 kVA &middot; PF 0.9 &middot; Rs 400/kVA &middot; 2x</span>
-          </span>
-          <span id="tariff-badge" class="pill pill-brand">Example tariff values</span>
-        </summary>
-        <div class="settings-body">
-          <div class="settings-grid">
-            <div class="field">
-              <label for="contract-demand">Contract limit (kVA)</label>
-              <input id="contract-demand" type="number" step="any" min="1" value="100" />
-            </div>
-            <div class="field">
-              <label for="power-factor">Power factor (0–1)</label>
-              <input id="power-factor" type="number" step="0.01" min="0.01" max="1" value="0.9" />
-            </div>
-            <div class="field">
-              <label for="demand-rate">Demand rate (Rs/kVA)</label>
-              <input id="demand-rate" type="number" step="any" min="0" value="400" />
-            </div>
-            <div class="field">
-              <label for="multiplier">Excess multiplier (x)</label>
-              <input id="multiplier" type="number" step="any" min="0.1" value="2" />
-            </div>
+      <!-- 1. Header with app name and English / Hindi / Telugu selector -->
+      <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bolt</span>
           </div>
-          <div class="settings-actions">
-            <button id="btn-recalc" class="btn-secondary" type="button" disabled>Recalculate</button>
+          <div class="flex flex-col">
+            <h1 id="app-title" class="font-headline text-headline-md text-on-surface">Bill Shock AI</h1>
+            <p id="app-subtitle" class="font-body text-body-md text-on-surface-variant">Rice Mill Demand Monitor</p>
           </div>
         </div>
-      </details>
-    </section>
 
-    <div id="error-banner" class="error-banner" role="alert"></div>
+        <nav aria-label="Explanation language selector" class="inline-flex items-center bg-surface-container p-gutter-xs rounded border border-outline-variant">
+          <button type="button" data-lang="English" class="lang-btn px-gutter-sm sm:px-gutter-md py-gutter-xs min-h-[36px] rounded-sm font-label text-label-lg bg-primary text-on-primary transition-colors duration-state-change ease-state-change" aria-pressed="true">English</button>
+          <button type="button" data-lang="Hindi" class="lang-btn px-gutter-sm sm:px-gutter-md py-gutter-xs min-h-[36px] rounded-sm font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change" aria-pressed="false">हिन्दी</button>
+          <button type="button" data-lang="Telugu" class="lang-btn px-gutter-sm sm:px-gutter-md py-gutter-xs min-h-[36px] rounded-sm font-label text-label-lg text-on-surface hover:bg-surface-container-low transition-colors duration-state-change ease-state-change" aria-pressed="false">తెలుగు</button>
+        </nav>
+      </header>
 
-    <main id="results" aria-live="polite">
-      <div class="context-strip">
-        <span id="sample-pill" class="pill pill-brand" style="display: none;">Sample data &middot; Example rice mill shift</span>
-        <span id="tariff-context-pill" class="pill pill-neutral">Example tariff values (simplified)</span>
-      </div>
+      <main class="flex flex-col gap-gutter-md sm:gap-section">
 
-      <!-- Four Large KPI Cards -->
-      <section class="kpi-grid" aria-label="Demand summary">
-        <div id="kpi-peak-card" class="kpi-card">
-          <div class="kpi-label">Peak demand</div>
-          <div id="kpi-peak" class="kpi-value">-</div>
-          <div id="kpi-peak-sub" class="kpi-sub">-</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label">Contract limit</div>
-          <div id="kpi-limit" class="kpi-value">-</div>
-          <div id="kpi-limit-sub" class="kpi-sub">-</div>
-        </div>
-        <div id="kpi-charge-card" class="kpi-card">
-          <div class="kpi-label">Estimated extra charge</div>
-          <div id="kpi-charge" class="kpi-value">-</div>
-          <div id="kpi-charge-sub" class="kpi-sub">Example tariff values</div>
-        </div>
-        <div id="kpi-status-card" class="kpi-card">
-          <div class="kpi-label">Status</div>
-          <div id="kpi-status" class="kpi-value">-</div>
-          <div id="kpi-status-sub" class="kpi-sub">-</div>
-        </div>
-      </section>
+        <!-- 2. Data controls & Collapsible tariff settings -->
+        <section aria-label="Data controls and tariff settings" class="flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button id="btn-load-sample" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dataset</span>
+                <span>Load sample data</span>
+              </button>
 
-      <!-- One Prominent Action Card -->
-      <section id="action-card" class="action-card" aria-label="Recommended action">
-        <div class="action-eyebrow">Recommended action &middot; Checked by code</div>
-        <h2 id="action-title" class="action-title">-</h2>
-        <div id="action-metrics" class="action-metrics"></div>
-        <p id="action-detail" class="action-detail"></p>
-      </section>
+              <button id="btn-upload-csv" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-60">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span>Upload CSV</span>
+              </button>
+              <input id="csv-file-input" type="file" accept=".csv,text/csv" class="hidden" aria-hidden="true" />
+            </div>
 
-      <!-- Clear Load Chart: Limit Line, Peak Highlighted, Before vs After -->
-      <section class="card" aria-label="15-minute load chart">
-        <div class="card-head">
-          <div>
-            <h2>15-Minute Load Chart (kVA)</h2>
-            <p id="chart-subtitle" class="card-subtitle">Demand across each block compared with your contract limit.</p>
+            <button id="btn-toggle-tariff" type="button" aria-expanded="false" aria-controls="tariff-panel" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded bg-surface-container-low text-on-surface border border-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span>Tariff settings</span>
+              <span id="tariff-chevron" class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+            </button>
           </div>
-          <span id="chart-mode-pill" class="pill pill-safe" style="display: none;">Before vs. after move</span>
-        </div>
-        <div class="chart-scroll">
-          <svg id="load-chart" viewBox="0 0 760 295" role="img" aria-label="Load demand chart showing contract limit, peak demand, and before versus after recommended move"></svg>
-        </div>
-        <div class="chart-legend">
-          <span class="legend-item"><span class="swatch" style="background: #1d4ed8;"></span>Before (within limit)</span>
-          <span class="legend-item"><span class="swatch" style="background: #dc2626;"></span>Before (over limit / peak)</span>
-          <span id="legend-after" class="legend-item" style="display: none;"><span class="swatch" style="background: #16a34a;"></span>After recommended move</span>
-          <span class="legend-item"><span class="swatch-line"></span>Contract limit</span>
-        </div>
-        <div id="block-inspect" class="block-inspect">Tap or click any bar to inspect that 15-minute block.</div>
 
-        <div class="peak-machines-wrap">
-          <div id="peak-machines-label" class="peak-machines-label">Machines running at peak</div>
-          <div id="machine-chips" class="machine-chips"></div>
-        </div>
-      </section>
+          <p id="file-status" class="font-body text-body-md text-on-surface-variant">
+            CSV format: <span class="font-mono text-mono-md">time,machine,kw</span> (15-minute blocks).
+          </p>
 
-      <!-- Gemini Explanation Card -->
-      <section class="card" aria-label="Gemini plain-language explanation">
-        <div class="card-head">
-          <div>
-            <h2>Gemini Explanation &amp; Questions</h2>
-            <p class="card-subtitle">Explains only the calculated numbers above in simple language.</p>
+          <!-- Collapsible tariff settings panel (all 4 API settings) -->
+          <div id="tariff-panel" hidden class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface">Tariff parameters</span>
+              <span id="tariff-mode-pill" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+                Example tariff values
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Contract demand (kVA)</span>
+                <input id="input-limit" type="number" step="any" min="1" value="100" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary" />
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Power factor (0–1)</span>
+                <input id="input-pf" type="number" step="0.01" min="0.01" max="1" value="0.9" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary" />
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Demand rate (Rs/kVA)</span>
+                <input id="input-rate" type="number" step="any" min="0" value="400" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary" />
+              </label>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-lg text-on-surface">Excess multiplier (x)</span>
+                <input id="input-multiplier" type="number" step="any" min="0.1" value="2" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-mono text-mono-md tabular-nums focus:border-primary focus:ring-1 focus:ring-primary" />
+              </label>
+            </div>
+
+            <div class="flex justify-end">
+              <button id="btn-recalc" type="button" disabled class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container disabled:opacity-50">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                <span>Recalculate</span>
+              </button>
+            </div>
           </div>
+        </section>
+
+        <!-- Error Banner (for empty/bad CSV or invalid settings) -->
+        <div id="error-banner" hidden role="alert" class="w-full bg-error-tint border border-error text-on-error-tint rounded-md p-gutter-md flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-error text-[22px] shrink-0" aria-hidden="true">error</span>
+          <p id="error-banner-text" class="font-body text-body-md font-bold"></p>
         </div>
-        <div class="lang-row" role="group" aria-label="Explanation language">
-          <button class="lang-btn active" type="button" data-lang="English">English</button>
-          <button class="lang-btn" type="button" data-lang="Hindi">Hindi (हिन्दी)</button>
-          <button class="lang-btn" type="button" data-lang="Telugu">Telugu (తెలుగు)</button>
+
+        <!-- Loading indicator for /analyze -->
+        <div id="analyze-loading" hidden class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex items-center gap-gutter-sm">
+          <span class="ai-spinner" aria-hidden="true"></span>
+          <span class="font-body text-body-md text-on-surface-variant">Calculating demand blocks...</span>
         </div>
-        <div id="ai-answer" class="ai-box">Load data to see the explanation.</div>
-        <div id="ai-notice" class="ai-notice" role="status"></div>
-        <form id="ask-form" class="ask-form">
-          <input id="question-input" type="text" placeholder="Ask a question about these numbers..." autocomplete="off" />
-          <button id="btn-ask" class="btn-primary" type="submit">Ask Gemini</button>
-        </form>
-      </section>
-    </main>
+
+        <!-- Empty Initial State (before API data is loaded) -->
+        <section id="empty-state" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col items-start gap-gutter-sm">
+          <h2 class="font-headline text-headline-md text-on-surface">Check your mill's peak demand</h2>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose">
+            Click <strong>Load sample data</strong> or <strong>Upload CSV</strong> to calculate peak kVA, see which machine caused the spike, and get a code-checked schedule recommendation explained by Gemini.
+          </p>
+        </section>
+
+        <!-- Dynamic Results Container (all numbers come strictly from POST /analyze) -->
+        <div id="results-container" hidden class="flex flex-col gap-gutter-md sm:gap-section">
+
+          <!-- Active data / tariff context pills -->
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="sample-data-badge" hidden class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">science</span>
+              <span>Sample data</span>
+            </span>
+            <span id="tariff-context-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">
+              Example tariff values
+            </span>
+          </div>
+
+          <!-- 3. Large Warning / Safe Banner -->
+          <div id="warning-banner" role="alert" aria-label="Peak demand status" class="w-full bg-error text-on-error rounded-md p-gutter-md sm:p-gutter-lg flex items-start sm:items-center gap-gutter-md">
+            <span id="banner-icon" class="material-symbols-outlined text-[32px] shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">warning</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="banner-headline" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-error tabular-nums"></h2>
+              <p id="banner-subtext" class="font-body text-body-md text-on-error"></p>
+            </div>
+          </div>
+
+          <!-- 4. Three Cards: Peak demand, Excess, Estimated extra charge -->
+          <section aria-label="Demand summary metrics" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-stretch">
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-lg text-on-surface-variant">Peak demand</h3>
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">speed</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p id="val-peak-demand" class="font-display text-display-lg-mobile sm:text-display-lg text-on-surface tabular-nums">-</p>
+                <p id="sub-peak-demand" class="font-body text-body-md text-on-surface-variant">-</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-lg text-on-surface-variant">Excess</h3>
+                <span id="icon-excess" class="material-symbols-outlined text-[20px] text-error" aria-hidden="true">trending_up</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p id="val-excess" class="font-display text-display-lg-mobile sm:text-display-lg text-error tabular-nums">-</p>
+                <p id="sub-excess" class="font-body text-body-md text-on-surface-variant">-</p>
+              </div>
+            </article>
+
+            <article class="h-full bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-label text-label-lg text-on-surface-variant">Estimated extra charge</h3>
+                <span id="icon-charge" class="material-symbols-outlined text-[20px] text-error" aria-hidden="true">currency_rupee</span>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p id="val-extra-charge" class="font-display text-display-lg-mobile sm:text-display-lg text-error tabular-nums">-</p>
+                <p id="sub-extra-charge" class="font-body text-body-md text-on-surface-variant">-</p>
+              </div>
+            </article>
+          </section>
+
+          <!-- 5. Line chart of load over time with red limit line & green simulated move -->
+          <section aria-label="Load over time chart" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-title text-title-lg text-on-surface">Mill electrical load over time (kVA)</h2>
+                <p id="chart-subtitle" class="font-body text-body-md text-on-surface-variant">15-minute demand blocks</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-on-surface">
+                  <span class="w-3 h-0.5 bg-primary inline-block"></span>
+                  <span>Actual load</span>
+                </span>
+                <span id="legend-after" hidden class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-success">
+                  <span class="w-3 h-0.5 border-t-2 border-dashed border-success inline-block"></span>
+                  <span>After move</span>
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-error">
+                  <span class="w-3 h-0.5 border-t-2 border-dashed border-error inline-block"></span>
+                  <span id="legend-limit">Contract limit</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="w-full overflow-x-auto">
+              <svg id="load-chart" viewBox="0 0 760 265" class="w-full h-auto min-w-0" role="img" aria-label="Line chart of mill electrical load over time with contract demand limit line"></svg>
+            </div>
+
+            <div id="block-inspect" class="bg-surface-container-low rounded px-gutter-md py-gutter-sm font-body text-body-md text-on-surface-variant">
+              Tap or click any point on the chart to inspect that block.
+            </div>
+
+            <div class="pt-gutter-sm border-t border-surface-variant flex flex-col gap-gutter-sm">
+              <p id="peak-machines-title" class="font-label text-label-lg text-on-surface-variant">Machines running at peak</p>
+              <div id="peak-machines-list" class="flex flex-wrap gap-gutter-sm"></div>
+            </div>
+          </section>
+
+          <!-- 6. Action Card (Green when move_found / safe; Red-tinted when no_safe_move) -->
+          <article id="action-card" class="bg-success-tint border border-success rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-start sm:items-center gap-gutter-sm">
+                <span id="action-icon" class="material-symbols-outlined text-success text-[26px] shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">check_circle</span>
+                <h2 id="action-title" class="font-headline text-headline-md text-on-success-tint">-</h2>
+              </div>
+              <span id="action-badge" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm">
+                Recommended action
+              </span>
+            </header>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <div id="action-transition" hidden class="inline-flex items-center gap-gutter-sm bg-surface-container-lowest border border-outline-variant rounded px-gutter-md py-gutter-sm">
+                <span id="action-before" class="font-mono text-mono-md text-error line-through tabular-nums">-</span>
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">arrow_forward</span>
+                <span id="action-after" class="font-headline text-title-lg text-success tabular-nums">-</span>
+              </div>
+              <p id="action-desc" class="font-body text-body-lg text-on-success-tint max-w-prose">-</p>
+            </div>
+          </article>
+
+          <!-- 7. "Gemini explains" panel with question box -->
+          <section aria-label="Gemini explains" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">auto_awesome</span>
+                <h2 id="gemini-title" class="font-title text-title-lg text-on-surface">Gemini explains</h2>
+              </div>
+              <span id="gemini-lang-pill" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm">
+                English
+              </span>
+            </header>
+
+            <div id="gemini-answer" class="bg-surface-container-low rounded p-gutter-md flex flex-col gap-gutter-xs">
+              <div id="gemini-answer-text" class="font-body text-body-lg text-on-surface whitespace-pre-wrap max-w-prose">
+                Waiting for analysis...
+              </div>
+            </div>
+
+            <div id="gemini-error" hidden role="status" class="bg-error-tint border border-error text-on-error-tint rounded px-gutter-md py-gutter-sm font-body text-body-md"></div>
+
+            <form id="gemini-form" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-sm">
+              <label for="gemini-input" class="sr-only">Ask Gemini a question</label>
+              <input id="gemini-input" type="text" placeholder="Ask a question about these numbers..." autocomplete="off" class="flex-1 min-h-[44px] px-gutter-md py-gutter-sm rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary" />
+              <button id="btn-ask-gemini" type="submit" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary shrink-0 disabled:opacity-60">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span>Ask</span>
+              </button>
+            </form>
+          </section>
+
+        </div>
+      </main>
+
+      <!-- 8. Footer note -->
+      <footer class="pt-gutter-xs pb-gutter-md flex flex-col items-center gap-gutter-xs text-center">
+        <p id="footer-note" class="font-body text-body-md text-on-surface-variant">
+          Sample data and example tariff values
+        </p>
+        <p class="font-label text-label-sm text-on-surface-variant">
+          All rights reserved by @katheek tambi 2026
+        </p>
+      </footer>
+
+    </div>
   </div>
 
   <script>
-    const state = {
-      mode: null, // "sample" | "file"
-      file: null,
-      analysis: null,
-      language: "English",
-      askCounter: 0,
-    };
+    (function () {
+      const state = {
+        mode: null, // "sample" | "file"
+        file: null,
+        analysis: null,
+        language: "English",
+        askSeq: 0,
+      };
 
-    const el = {
-      btnSample: document.getElementById("btn-sample"),
-      csvInput: document.getElementById("csv-input"),
-      fileStatus: document.getElementById("file-status"),
-      btnRecalc: document.getElementById("btn-recalc"),
-      contractDemand: document.getElementById("contract-demand"),
-      powerFactor: document.getElementById("power-factor"),
-      demandRate: document.getElementById("demand-rate"),
-      multiplier: document.getElementById("multiplier"),
-      settingsSummaryVals: document.getElementById("settings-summary-vals"),
-      tariffBadge: document.getElementById("tariff-badge"),
-      errorBanner: document.getElementById("error-banner"),
-      results: document.getElementById("results"),
-      samplePill: document.getElementById("sample-pill"),
-      tariffContextPill: document.getElementById("tariff-context-pill"),
-      kpiPeakCard: document.getElementById("kpi-peak-card"),
-      kpiPeak: document.getElementById("kpi-peak"),
-      kpiPeakSub: document.getElementById("kpi-peak-sub"),
-      kpiLimit: document.getElementById("kpi-limit"),
-      kpiLimitSub: document.getElementById("kpi-limit-sub"),
-      kpiChargeCard: document.getElementById("kpi-charge-card"),
-      kpiCharge: document.getElementById("kpi-charge"),
-      kpiChargeSub: document.getElementById("kpi-charge-sub"),
-      kpiStatusCard: document.getElementById("kpi-status-card"),
-      kpiStatus: document.getElementById("kpi-status"),
-      kpiStatusSub: document.getElementById("kpi-status-sub"),
-      actionCard: document.getElementById("action-card"),
-      actionTitle: document.getElementById("action-title"),
-      actionMetrics: document.getElementById("action-metrics"),
-      actionDetail: document.getElementById("action-detail"),
-      chartSubtitle: document.getElementById("chart-subtitle"),
-      chartModePill: document.getElementById("chart-mode-pill"),
-      legendAfter: document.getElementById("legend-after"),
-      loadChart: document.getElementById("load-chart"),
-      blockInspect: document.getElementById("block-inspect"),
-      peakMachinesLabel: document.getElementById("peak-machines-label"),
-      machineChips: document.getElementById("machine-chips"),
-      aiAnswer: document.getElementById("ai-answer"),
-      aiNotice: document.getElementById("ai-notice"),
-      askForm: document.getElementById("ask-form"),
-      questionInput: document.getElementById("question-input"),
-      btnAsk: document.getElementById("btn-ask"),
-      langButtons: Array.from(document.querySelectorAll(".lang-btn")),
-    };
+      const el = {
+        btnLoadSample: document.getElementById("btn-load-sample"),
+        btnUploadCsv: document.getElementById("btn-upload-csv"),
+        csvFileInput: document.getElementById("csv-file-input"),
+        btnToggleTariff: document.getElementById("btn-toggle-tariff"),
+        tariffChevron: document.getElementById("tariff-chevron"),
+        tariffPanel: document.getElementById("tariff-panel"),
+        tariffModePill: document.getElementById("tariff-mode-pill"),
+        inputLimit: document.getElementById("input-limit"),
+        inputPf: document.getElementById("input-pf"),
+        inputRate: document.getElementById("input-rate"),
+        inputMultiplier: document.getElementById("input-multiplier"),
+        btnRecalc: document.getElementById("btn-recalc"),
+        fileStatus: document.getElementById("file-status"),
+        errorBanner: document.getElementById("error-banner"),
+        errorBannerText: document.getElementById("error-banner-text"),
+        analyzeLoading: document.getElementById("analyze-loading"),
+        emptyState: document.getElementById("empty-state"),
+        resultsContainer: document.getElementById("results-container"),
+        sampleDataBadge: document.getElementById("sample-data-badge"),
+        tariffContextBadge: document.getElementById("tariff-context-badge"),
+        warningBanner: document.getElementById("warning-banner"),
+        bannerIcon: document.getElementById("banner-icon"),
+        bannerHeadline: document.getElementById("banner-headline"),
+        bannerSubtext: document.getElementById("banner-subtext"),
+        valPeakDemand: document.getElementById("val-peak-demand"),
+        subPeakDemand: document.getElementById("sub-peak-demand"),
+        valExcess: document.getElementById("val-excess"),
+        subExcess: document.getElementById("sub-excess"),
+        iconExcess: document.getElementById("icon-excess"),
+        valExtraCharge: document.getElementById("val-extra-charge"),
+        subExtraCharge: document.getElementById("sub-extra-charge"),
+        iconCharge: document.getElementById("icon-charge"),
+        chartSubtitle: document.getElementById("chart-subtitle"),
+        legendAfter: document.getElementById("legend-after"),
+        legendLimit: document.getElementById("legend-limit"),
+        loadChart: document.getElementById("load-chart"),
+        blockInspect: document.getElementById("block-inspect"),
+        peakMachinesTitle: document.getElementById("peak-machines-title"),
+        peakMachinesList: document.getElementById("peak-machines-list"),
+        actionCard: document.getElementById("action-card"),
+        actionIcon: document.getElementById("action-icon"),
+        actionTitle: document.getElementById("action-title"),
+        actionBadge: document.getElementById("action-badge"),
+        actionTransition: document.getElementById("action-transition"),
+        actionBefore: document.getElementById("action-before"),
+        actionAfter: document.getElementById("action-after"),
+        actionDesc: document.getElementById("action-desc"),
+        geminiLangPill: document.getElementById("gemini-lang-pill"),
+        geminiAnswerText: document.getElementById("gemini-answer-text"),
+        geminiError: document.getElementById("gemini-error"),
+        geminiForm: document.getElementById("gemini-form"),
+        geminiInput: document.getElementById("gemini-input"),
+        btnAskGemini: document.getElementById("btn-ask-gemini"),
+        langButtons: Array.from(document.querySelectorAll(".lang-btn")),
+      };
 
-    function formatRupees(amount) {
-      return "Rs " + Number(amount).toLocaleString("en-IN");
-    }
-
-    function showError(message) {
-      el.errorBanner.textContent = message;
-      el.errorBanner.classList.add("visible");
-    }
-
-    function clearError() {
-      el.errorBanner.textContent = "";
-      el.errorBanner.classList.remove("visible");
-    }
-
-    function isExampleTariff(s) {
-      return (
-        Number(s.contract_demand) === 100 &&
-        Number(s.power_factor) === 0.9 &&
-        Number(s.demand_rate) === 400 &&
-        Number(s.multiplier) === 2
-      );
-    }
-
-    function updateSettingsSummary() {
-      const cd = el.contractDemand.value || "-";
-      const pf = el.powerFactor.value || "-";
-      const rate = el.demandRate.value || "-";
-      const mult = el.multiplier.value || "-";
-      el.settingsSummaryVals.textContent =
-        cd + " kVA \u00B7 PF " + pf + " \u00B7 Rs " + rate + "/kVA \u00B7 " + mult + "x";
-
-      const isDefault = isExampleTariff({
-        contract_demand: cd,
-        power_factor: pf,
-        demand_rate: rate,
-        multiplier: mult,
-      });
-      el.tariffBadge.textContent = isDefault ? "Example tariff values" : "Custom tariff values";
-    }
-
-    [el.contractDemand, el.powerFactor, el.demandRate, el.multiplier].forEach((input) => {
-      input.addEventListener("input", updateSettingsSummary);
-    });
-
-    async function runAnalysis() {
-      clearError();
-      const formData = new FormData();
-      if (state.mode === "sample") {
-        formData.append("use_sample", "true");
-      } else if (state.mode === "file" && state.file) {
-        formData.append("file", state.file);
-      } else {
-        showError("Please click Load Sample Data or choose a CSV file first.");
-        return;
+      function formatRs(amount) {
+        return "Rs " + Number(amount).toLocaleString("en-IN");
       }
 
-      formData.append("contract_demand", el.contractDemand.value);
-      formData.append("power_factor", el.powerFactor.value);
-      formData.append("demand_rate", el.demandRate.value);
-      formData.append("multiplier", el.multiplier.value);
+      function isExampleDefaults(settings) {
+        return (
+          Number(settings.contract_demand) === 100 &&
+          Number(settings.power_factor) === 0.9 &&
+          Number(settings.demand_rate) === 400 &&
+          Number(settings.multiplier) === 2
+        );
+      }
 
-      el.btnSample.disabled = true;
-      el.btnRecalc.disabled = true;
+      function updateTariffModeLabel() {
+        const defaults = isExampleDefaults({
+          contract_demand: el.inputLimit.value,
+          power_factor: el.inputPf.value,
+          demand_rate: el.inputRate.value,
+          multiplier: el.inputMultiplier.value,
+        });
+        el.tariffModePill.textContent = defaults ? "Example tariff values" : "Custom tariff values";
+      }
 
-      try {
-        const res = await fetch("/analyze", { method: "POST", body: formData });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          showError(data.detail || "Could not analyze this CSV. Check the columns and settings.");
+      function showError(msg) {
+        el.errorBannerText.textContent = msg;
+        el.errorBanner.hidden = false;
+      }
+
+      function clearError() {
+        el.errorBannerText.textContent = "";
+        el.errorBanner.hidden = true;
+      }
+
+      async function runAnalysis() {
+        clearError();
+        const formData = new FormData();
+        if (state.mode === "sample") {
+          formData.append("use_sample", "true");
+        } else if (state.mode === "file" && state.file) {
+          formData.append("file", state.file);
+        } else {
+          showError("Please load sample data or upload a CSV file first.");
           return;
         }
 
-        state.analysis = data;
-        el.btnRecalc.disabled = false;
-        renderAnalysis(data);
-        askGemini(null);
-      } catch (err) {
-        showError("Could not reach the server. Please check that the app is running and try again.");
-      } finally {
-        el.btnSample.disabled = false;
-        if (state.mode) {
+        formData.append("contract_demand", el.inputLimit.value);
+        formData.append("power_factor", el.inputPf.value);
+        formData.append("demand_rate", el.inputRate.value);
+        formData.append("multiplier", el.inputMultiplier.value);
+
+        el.analyzeLoading.hidden = false;
+        el.btnLoadSample.disabled = true;
+        el.btnUploadCsv.disabled = true;
+        el.btnRecalc.disabled = true;
+
+        try {
+          const res = await fetch("/analyze", { method: "POST", body: formData });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showError(data.detail || "Could not analyze CSV. Please check the file format and tariff settings.");
+            return;
+          }
+
+          state.analysis = data;
+          el.emptyState.hidden = true;
+          el.resultsContainer.hidden = false;
           el.btnRecalc.disabled = false;
+
+          renderAnalysis(data);
+          askGemini(null);
+        } catch (err) {
+          showError("Could not reach the server. Please check that the app is running and try again.");
+        } finally {
+          el.analyzeLoading.hidden = true;
+          el.btnLoadSample.disabled = false;
+          el.btnUploadCsv.disabled = false;
+          if (state.mode) {
+            el.btnRecalc.disabled = false;
+          }
         }
       }
-    }
 
-    function renderAnalysis(data) {
-      const { peak, recommendation: rec, settings, blocks } = data;
-      const exampleDefaults = isExampleTariff(settings);
-      el.results.classList.add("visible");
+      function renderAnalysis(data) {
+        const { peak, recommendation: rec, settings, blocks } = data;
+        const exampleDefaults = isExampleDefaults(settings);
 
-      // Sample data & tariff visibility labels
-      el.samplePill.style.display = data.is_sample ? "inline-flex" : "none";
-      el.tariffContextPill.textContent = exampleDefaults
-        ? "Example tariff values (Rs " + settings.demand_rate + "/kVA, " + settings.multiplier + "x excess, PF " + settings.power_factor + ")"
-        : "Custom tariff values (Rs " + settings.demand_rate + "/kVA, " + settings.multiplier + "x excess, PF " + settings.power_factor + ")";
+        // Badges
+        el.sampleDataBadge.hidden = !data.is_sample;
+        el.tariffContextBadge.textContent = exampleDefaults
+          ? "Example tariff values (Rs " + settings.demand_rate + "/kVA, " + settings.multiplier + "x excess, PF " + settings.power_factor + ")"
+          : "Custom tariff values (Rs " + settings.demand_rate + "/kVA, " + settings.multiplier + "x excess, PF " + settings.power_factor + ")";
 
-      // 1. Peak demand card
-      el.kpiPeak.textContent = peak.kva + " kVA";
-      el.kpiPeakSub.textContent = "at " + peak.time + " (" + peak.total_kw + " kW)";
-      el.kpiPeakCard.classList.toggle("is-danger", peak.over_limit);
-
-      // 2. Contract limit card
-      el.kpiLimit.textContent = settings.contract_demand + " kVA";
-      if (peak.over_limit) {
-        el.kpiLimitSub.textContent = "+" + peak.excess_kva + " kVA over limit";
-      } else {
-        const spare = Math.max(0, Number((settings.contract_demand - peak.kva).toFixed(1)));
-        el.kpiLimitSub.textContent = spare + " kVA below limit";
-      }
-
-      // 3. Estimated extra charge card
-      el.kpiCharge.textContent = formatRupees(peak.extra_charge);
-      el.kpiChargeSub.textContent = exampleDefaults ? "Example tariff values" : "From your tariff settings";
-      el.kpiChargeCard.classList.toggle("is-danger", peak.over_limit);
-
-      // 4. Status card
-      el.kpiStatusCard.classList.remove("is-danger", "is-safe");
-      if (peak.over_limit) {
-        el.kpiStatusCard.classList.add("is-danger");
-        el.kpiStatus.textContent = "Over limit";
-        el.kpiStatusSub.textContent = "Penalty risk at " + peak.time;
-      } else {
-        el.kpiStatusCard.classList.add("is-safe");
-        el.kpiStatus.textContent = "Safe";
-        el.kpiStatusSub.textContent = "All blocks within limit";
-      }
-
-      // Prominent Action Card
-      el.actionCard.classList.remove("is-danger", "is-safe");
-      el.actionMetrics.innerHTML = "";
-
-      function addMetricPill(text, styleClass) {
-        const span = document.createElement("span");
-        span.className = "pill " + styleClass;
-        span.textContent = text;
-        el.actionMetrics.appendChild(span);
-      }
-
-      if (rec.status === "move_found") {
-        el.actionTitle.textContent =
-          "Delay " + rec.machine + " until " + rec.to_time + " (instead of " + rec.from_time + ")";
-        addMetricPill(
-          rec.from_time + " peak: " + rec.peak_block_kva_before + " \u2192 " + rec.peak_block_kva_after + " kVA",
-          "pill-safe"
-        );
-        if (rec.new_overall_peak_kva !== null && rec.new_overall_peak_kva !== undefined) {
-          addMetricPill("New overall peak: " + rec.new_overall_peak_kva + " kVA", "pill-safe");
+        // Warning / Safe Banner
+        if (peak.over_limit) {
+          el.warningBanner.className = "w-full bg-error text-on-error rounded-md p-gutter-md sm:p-gutter-lg flex items-start sm:items-center gap-gutter-md";
+          el.bannerIcon.textContent = "warning";
+          el.bannerHeadline.textContent =
+            "Peak " + peak.kva + " kVA is above your " + settings.contract_demand + " kVA limit";
+          el.bannerSubtext.textContent =
+            "Recorded at " + peak.time + " (" + peak.excess_kva + " kVA excess). Estimated extra charge: " + formatRs(peak.extra_charge) + ".";
+        } else {
+          el.warningBanner.className = "w-full bg-success text-on-success rounded-md p-gutter-md sm:p-gutter-lg flex items-start sm:items-center gap-gutter-md";
+          el.bannerIcon.textContent = "check_circle";
+          el.bannerHeadline.textContent =
+            "Peak " + peak.kva + " kVA is within your " + settings.contract_demand + " kVA limit";
+          el.bannerSubtext.textContent =
+            "Highest demand was at " + peak.time + ". No excess demand penalty triggered.";
         }
-        addMetricPill("Full run checked: " + rec.run_blocks + " blocks", "pill-brand");
-        el.actionDetail.textContent = rec.message;
-      } else if (rec.status === "within_limit") {
-        el.actionCard.classList.add("is-safe");
-        el.actionTitle.textContent = "No change needed — demand stays safely within limit";
-        addMetricPill("Peak: " + peak.kva + " kVA / " + settings.contract_demand + " kVA", "pill-safe");
-        el.actionDetail.textContent = rec.message;
-      } else {
-        el.actionCard.classList.add("is-danger");
-        el.actionTitle.textContent = "No safe single-machine move found";
-        addMetricPill("Already-running machines are not stopped", "pill-danger");
-        el.actionDetail.textContent = rec.message;
-      }
 
-      // Chart & before vs after
-      const hasAfter = rec.status === "move_found" && blocks.some((b) => b.after_kva !== null && b.after_kva !== undefined);
-      el.chartModePill.style.display = hasAfter ? "inline-flex" : "none";
-      el.legendAfter.style.display = hasAfter ? "inline-flex" : "none";
-      el.chartSubtitle.textContent = hasAfter
-        ? "Red shows the peak over limit; green shows the load after delaying " + rec.machine + " to " + rec.to_time + "."
-        : "Demand across each 15-minute block compared with your " + settings.contract_demand + " kVA contract limit.";
+        // Three Metric Cards
+        el.valPeakDemand.textContent = peak.kva + " kVA";
+        el.subPeakDemand.textContent = peak.time + " peak block (" + peak.total_kw + " kW)";
 
-      renderChart(blocks, settings.contract_demand, peak.time, hasAfter);
+        el.valExcess.textContent = peak.excess_kva + " kVA";
+        el.subExcess.textContent = peak.over_limit
+          ? "Above " + settings.contract_demand + " kVA contract limit"
+          : "Within " + settings.contract_demand + " kVA contract limit";
+        el.valExcess.className =
+          "font-display text-display-lg-mobile sm:text-display-lg tabular-nums " +
+          (peak.over_limit ? "text-error" : "text-success");
+        el.iconExcess.className =
+          "material-symbols-outlined text-[20px] " +
+          (peak.over_limit ? "text-error" : "text-success");
 
-      const peakBlock = blocks.find((b) => b.time === peak.time) || blocks[0];
-      if (peakBlock) {
-        showBlockInspect(peakBlock, settings.contract_demand, hasAfter);
-      }
+        el.valExtraCharge.textContent = formatRs(peak.extra_charge);
+        el.subExtraCharge.textContent = exampleDefaults
+          ? "Example tariff values"
+          : "From your tariff settings";
+        el.valExtraCharge.className =
+          "font-display text-display-lg-mobile sm:text-display-lg tabular-nums " +
+          (peak.over_limit ? "text-error" : "text-success");
+        el.iconCharge.className =
+          "material-symbols-outlined text-[20px] " +
+          (peak.over_limit ? "text-error" : "text-success");
 
-      // Machines running at peak
-      el.peakMachinesLabel.textContent = "Machines running at peak (" + peak.time + ")";
-      el.machineChips.innerHTML = "";
-      const newlyStarted = new Set(peak.newly_started || []);
-      peak.machines.forEach((m) => {
-        const chip = document.createElement("span");
-        const isNew = newlyStarted.has(m.machine);
-        chip.className = "machine-chip" + (isNew ? " is-new" : "");
-        chip.textContent = m.machine + " (" + m.kw + " kW)" + (isNew ? " \u00B7 Started at peak" : "");
-        el.machineChips.appendChild(chip);
-      });
-    }
+        // Line Chart
+        const hasAfter =
+          rec.status === "move_found" &&
+          blocks.some((b) => b.after_kva !== null && b.after_kva !== undefined);
+        el.legendAfter.hidden = !hasAfter;
+        el.legendLimit.textContent = settings.contract_demand + " kVA limit";
+        el.chartSubtitle.textContent = hasAfter
+          ? "15-minute demand blocks — dashed green shows load after delaying " + rec.machine + " to " + rec.to_time
+          : "15-minute demand blocks compared with your " + settings.contract_demand + " kVA limit";
 
-    function showBlockInspect(block, limit, hasAfter) {
-      const names = block.machines.map((m) => m.machine + " (" + m.kw + " kW)").join(", ");
-      const beforeStatus = block.over_limit ? "OVER limit" : "safe";
-      let summary = block.time + " \u2014 Before: " + block.kva + " kVA (" + beforeStatus + ")";
-      if (hasAfter && block.after_kva !== null && block.after_kva !== undefined) {
-        summary += " \u2192 After move: " + block.after_kva + " kVA";
-      }
-      el.blockInspect.textContent = summary + " \u00B7 Machines: " + (names || "None");
-    }
+        renderLineChart(blocks, settings.contract_demand, peak, rec, hasAfter);
 
-    function renderChart(blocks, limit, peakTime, hasAfter) {
-      const svg = el.loadChart;
-      const svgNS = "http://www.w3.org/2000/svg";
-      while (svg.firstChild) svg.removeChild(svg.firstChild);
+        const peakBlock = blocks.find((b) => b.time === peak.time) || blocks[0];
+        if (peakBlock) {
+          showBlockInspect(peakBlock, hasAfter);
+        }
 
-      const width = 760;
-      const height = 295;
-      const pad = { top: 30, right: 20, bottom: 44, left: 48 };
-      const plotW = width - pad.left - pad.right;
-      const plotH = height - pad.top - pad.bottom;
-
-      const allVals = [limit, ...blocks.map((b) => b.kva)];
-      if (hasAfter) {
-        blocks.forEach((b) => {
-          if (b.after_kva !== null && b.after_kva !== undefined) allVals.push(b.after_kva);
+        // Machines running at peak
+        el.peakMachinesTitle.textContent = "Machines running at peak (" + peak.time + ")";
+        el.peakMachinesList.innerHTML = "";
+        const newlyStarted = new Set(peak.newly_started || []);
+        peak.machines.forEach((m) => {
+          const isNew = newlyStarted.has(m.machine);
+          const chip = document.createElement("span");
+          chip.className = isNew
+            ? "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-error-tint border border-error text-on-error-tint font-label text-label-sm"
+            : "inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-outline-variant text-on-surface font-body text-body-md";
+          chip.textContent = m.machine + " (" + m.kw + " kW)" + (isNew ? " · Started at peak" : "");
+          el.peakMachinesList.appendChild(chip);
         });
-      }
-      const maxVal = Math.max(...allVals);
-      const rawStep = (maxVal * 1.15) / 5;
-      const niceSteps = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
-      const step = niceSteps.find((s) => s >= rawStep) || Math.ceil(rawStep / 100) * 100;
-      const yMax = Math.ceil((maxVal * 1.12) / step) * step || 100;
-      const yScale = (val) => pad.top + plotH - (val / yMax) * plotH;
 
-      function addEl(tag, attrs, text) {
-        const node = document.createElementNS(svgNS, tag);
-        Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
-        if (text !== undefined) node.textContent = text;
-        svg.appendChild(node);
-        return node;
+        // Action Card
+        if (rec.status === "move_found") {
+          el.actionCard.className = "bg-success-tint border border-success rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm";
+          el.actionIcon.className = "material-symbols-outlined text-success text-[26px] shrink-0";
+          el.actionIcon.textContent = "check_circle";
+          el.actionTitle.className = "font-headline text-headline-md text-on-success-tint";
+          el.actionTitle.textContent = "Delay " + rec.machine + " until " + rec.to_time + " (instead of " + rec.from_time + ")";
+          el.actionBadge.className = "inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm";
+          el.actionBadge.textContent = "Recommended action";
+          el.actionTransition.hidden = false;
+          el.actionBefore.textContent = rec.peak_block_kva_before + " kVA";
+          el.actionAfter.textContent = rec.peak_block_kva_after + " kVA";
+          el.actionDesc.className = "font-body text-body-lg text-on-success-tint max-w-prose";
+          el.actionDesc.textContent = rec.message;
+        } else if (rec.status === "within_limit") {
+          el.actionCard.className = "bg-success-tint border border-success rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm";
+          el.actionIcon.className = "material-symbols-outlined text-success text-[26px] shrink-0";
+          el.actionIcon.textContent = "check_circle";
+          el.actionTitle.className = "font-headline text-headline-md text-on-success-tint";
+          el.actionTitle.textContent = "No machine schedule change needed";
+          el.actionBadge.className = "inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success text-on-success font-label text-label-sm";
+          el.actionBadge.textContent = "Within limit";
+          el.actionTransition.hidden = true;
+          el.actionDesc.className = "font-body text-body-lg text-on-success-tint max-w-prose";
+          el.actionDesc.textContent = rec.message;
+        } else {
+          el.actionCard.className = "bg-error-tint border border-error rounded-md p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-sm";
+          el.actionIcon.className = "material-symbols-outlined text-error text-[26px] shrink-0";
+          el.actionIcon.textContent = "info";
+          el.actionTitle.className = "font-headline text-headline-md text-on-error-tint";
+          el.actionTitle.textContent = "No safe single-machine move found";
+          el.actionBadge.className = "inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-error text-on-error font-label text-label-sm";
+          el.actionBadge.textContent = "Manual review needed";
+          el.actionTransition.hidden = true;
+          el.actionDesc.className = "font-body text-body-lg text-on-error-tint max-w-prose";
+          el.actionDesc.textContent = rec.message;
+        }
       }
 
-      // Y-axis gridlines at clean step intervals
-      for (let val = 0; val <= yMax; val += step) {
-        const y = yScale(val);
+      function showBlockInspect(block, hasAfter) {
+        const names = block.machines.map((m) => m.machine + " (" + m.kw + " kW)").join(", ");
+        let text = block.time + " — Actual: " + block.kva + " kVA (" + block.total_kw + " kW)";
+        if (hasAfter && block.after_kva !== null && block.after_kva !== undefined) {
+          text += " → After move: " + block.after_kva + " kVA";
+        }
+        el.blockInspect.textContent = text + " · Machines: " + (names || "None");
+      }
+
+      function renderLineChart(blocks, limit, peak, rec, hasAfter) {
+        const svg = el.loadChart;
+        const svgNS = "http://www.w3.org/2000/svg";
+        while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+        const width = 760;
+        const height = 265;
+        const pad = { top: 34, right: 24, bottom: 38, left: 54 };
+        const plotW = width - pad.left - pad.right;
+        const plotH = height - pad.top - pad.bottom;
+
+        const values = [limit, ...blocks.map((b) => b.kva)];
+        if (hasAfter) {
+          blocks.forEach((b) => {
+            if (b.after_kva !== null && b.after_kva !== undefined) values.push(b.after_kva);
+          });
+        }
+        const maxVal = Math.max(...values);
+        const rawStep = (maxVal * 1.15) / 5;
+        const niceSteps = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
+        const step = niceSteps.find((s) => s >= rawStep) || Math.ceil(rawStep / 100) * 100;
+        const yMax = Math.ceil((maxVal * 1.12) / step) * step || 100;
+
+        const n = blocks.length;
+        const xScale = (idx) => (n <= 1 ? pad.left + plotW / 2 : pad.left + (idx / (n - 1)) * plotW);
+        const yScale = (val) => pad.top + plotH - (val / yMax) * plotH;
+
+        function addEl(tag, attrs, text) {
+          const node = document.createElementNS(svgNS, tag);
+          Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, String(v)));
+          if (text !== undefined) node.textContent = text;
+          svg.appendChild(node);
+          return node;
+        }
+
+        // Horizontal gridlines & Y-axis labels
+        for (let val = 0; val <= yMax; val += step) {
+          const y = yScale(val);
+          addEl("line", {
+            x1: pad.left,
+            y1: y,
+            x2: width - pad.right,
+            y2: y,
+            stroke: "#E0E2EB",
+            "stroke-width": 1,
+          });
+          addEl(
+            "text",
+            {
+              x: pad.left - 10,
+              y: y + 4,
+              "text-anchor": "end",
+              fill: Math.abs(val - limit) < 0.01 ? "#B91C1C" : "#43474E",
+              "font-family": "PT Mono, monospace",
+              "font-size": 11,
+              "font-weight": Math.abs(val - limit) < 0.01 ? "bold" : "normal",
+            },
+            String(val)
+          );
+        }
+
+        // Contract demand limit line
+        const limitY = yScale(limit);
         addEl("line", {
           x1: pad.left,
-          y1: y,
+          y1: limitY,
           x2: width - pad.right,
-          y2: y,
-          stroke: "#e2e8f0",
-          "stroke-width": 1,
+          y2: limitY,
+          stroke: "#B91C1C",
+          "stroke-width": 2,
+          "stroke-dasharray": "6,4",
+        });
+
+        const limitText = "Limit: " + limit + " kVA";
+        const badgeW = limitText.length * 6.8 + 18;
+        const badgeY = Math.max(8, limitY - 22);
+        addEl("rect", {
+          x: width - pad.right - badgeW,
+          y: badgeY,
+          width: badgeW,
+          height: 19,
+          rx: 4,
+          fill: "#FFEDEA",
         });
         addEl(
           "text",
           {
-            x: pad.left - 8,
-            y: y + 4,
-            "text-anchor": "end",
+            x: width - pad.right - badgeW / 2,
+            y: badgeY + 13,
+            "text-anchor": "middle",
+            fill: "#93000B",
+            "font-family": "PT Sans, sans-serif",
             "font-size": 11,
-            fill: "#64748b",
+            "font-weight": "bold",
           },
-          String(val)
+          limitText
         );
+
+        // Area polygon under actual curve
+        const lineCoords = blocks.map((b, i) => ({ x: xScale(i), y: yScale(b.kva), block: b, idx: i }));
+        if (lineCoords.length > 1) {
+          const baseY = pad.top + plotH;
+          const areaPoints = [
+            lineCoords[0].x + "," + baseY,
+            ...lineCoords.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)),
+            lineCoords[lineCoords.length - 1].x + "," + baseY,
+          ].join(" ");
+          addEl("polygon", {
+            points: areaPoints,
+            fill: "#D5E3FF",
+            "fill-opacity": "0.45",
+          });
+        }
+
+        // Exceedance highlight fill above limit line for over-limit blocks
+        blocks.forEach((b, i) => {
+          if (!b.over_limit) return;
+          const cx = xScale(i);
+          const cy = yScale(b.kva);
+          const leftX = i > 0 ? (xScale(i - 1) + cx) / 2 : cx - 12;
+          const rightX = i < n - 1 ? (cx + xScale(i + 1)) / 2 : cx + 12;
+          addEl("polygon", {
+            points: leftX.toFixed(1) + "," + limitY.toFixed(1) + " " + cx.toFixed(1) + "," + cy.toFixed(1) + " " + rightX.toFixed(1) + "," + limitY.toFixed(1),
+            fill: "#FFDAD6",
+            "fill-opacity": "0.85",
+          });
+        });
+
+        // Green dashed simulated curve after recommended move
+        if (hasAfter && lineCoords.length > 1) {
+          const afterPoints = blocks
+            .map((b, i) => xScale(i).toFixed(1) + "," + yScale(b.after_kva).toFixed(1))
+            .join(" ");
+          addEl("polyline", {
+            fill: "none",
+            stroke: "#006D30",
+            "stroke-width": 2.2,
+            "stroke-dasharray": "5,3",
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round",
+            points: afterPoints,
+          });
+        }
+
+        // Main navy actual load line
+        if (lineCoords.length > 1) {
+          addEl("polyline", {
+            fill: "none",
+            stroke: "#022448",
+            "stroke-width": 3,
+            "stroke-linejoin": "round",
+            "stroke-linecap": "round",
+            points: lineCoords.map((p) => p.x.toFixed(1) + "," + p.y.toFixed(1)).join(" "),
+          });
+        }
+
+        // Interactive points, peak marker, after-move peak marker, and X-axis timestamps
+        const peakIdx = blocks.findIndex((b) => b.time === peak.time);
+        const labelStep = n > 14 ? 2 : 1;
+
+        lineCoords.forEach((pt) => {
+          const isPeak = pt.idx === peakIdx;
+          const dot = addEl("circle", {
+            cx: pt.x.toFixed(1),
+            cy: pt.y.toFixed(1),
+            r: isPeak ? 5.5 : 3.5,
+            fill: isPeak && pt.block.over_limit ? "#B91C1C" : "#022448",
+            stroke: "#FFFFFF",
+            "stroke-width": isPeak ? 2 : 1.5,
+            style: "cursor: pointer;",
+          });
+          dot.addEventListener("click", () => showBlockInspect(pt.block, hasAfter));
+
+          if (isPeak) {
+            const pText = pt.block.kva + " kVA";
+            const pW = pText.length * 7 + 16;
+            const pX = Math.max(pad.left, Math.min(width - pad.right - pW, pt.x - pW / 2));
+            const pY = Math.max(4, pt.y - 28);
+            addEl("rect", {
+              x: pX.toFixed(1),
+              y: pY.toFixed(1),
+              width: pW,
+              height: 20,
+              rx: 4,
+              fill: pt.block.over_limit ? "#B91C1C" : "#022448",
+            });
+            addEl(
+              "text",
+              {
+                x: (pX + pW / 2).toFixed(1),
+                y: (pY + 14).toFixed(1),
+                "text-anchor": "middle",
+                fill: "#FFFFFF",
+                "font-family": "PT Mono, monospace",
+                "font-size": 11,
+                "font-weight": "bold",
+              },
+              pText
+            );
+
+            if (hasAfter && pt.block.after_kva !== null && pt.block.after_kva !== undefined) {
+              const afterY = yScale(pt.block.after_kva);
+              addEl("circle", {
+                cx: pt.x.toFixed(1),
+                cy: afterY.toFixed(1),
+                r: 4.5,
+                fill: "#006D30",
+                stroke: "#FFFFFF",
+                "stroke-width": 1.5,
+              });
+              addEl(
+                "text",
+                {
+                  x: pt.x.toFixed(1),
+                  y: (afterY + 16).toFixed(1),
+                  "text-anchor": "middle",
+                  fill: "#003916",
+                  "font-family": "PT Mono, monospace",
+                  "font-size": 11,
+                  "font-weight": "bold",
+                },
+                pt.block.after_kva + " kVA"
+              );
+            }
+          }
+
+          if (pt.idx % labelStep === 0 || isPeak) {
+            addEl(
+              "text",
+              {
+                x: pt.x.toFixed(1),
+                y: height - 12,
+                "text-anchor": "middle",
+                fill: isPeak && pt.block.over_limit ? "#B91C1C" : "#43474E",
+                "font-family": "PT Mono, monospace",
+                "font-size": 11,
+                "font-weight": isPeak ? "bold" : "normal",
+              },
+              pt.block.time
+            );
+          }
+        });
       }
 
-      const n = blocks.length;
-      const slotW = plotW / Math.max(n, 1);
-      const labelStep = n > 16 ? Math.ceil(n / 10) : n > 10 ? 2 : 1;
+      async function askGemini(question) {
+        if (!state.analysis) return;
+        const seq = ++state.askSeq;
+        const lang = state.language;
 
-      blocks.forEach((block, idx) => {
-        const slotX = pad.left + idx * slotW;
-        const isPeak = block.time === peakTime;
-        const changed = hasAfter && block.after_kva !== null && block.after_kva !== block.kva;
+        el.geminiLangPill.textContent = lang;
+        el.geminiError.hidden = true;
+        el.geminiError.textContent = "";
+        el.geminiAnswerText.classList.toggle("indic-text", lang !== "English");
+        el.geminiAnswerText.innerHTML =
+          '<span class="inline-flex items-center gap-gutter-sm text-on-surface-variant">' +
+          '<span class="ai-spinner" aria-hidden="true"></span>Asking Gemini in ' +
+          lang +
+          "...</span>";
+        el.btnAskGemini.disabled = true;
 
-        // Soft highlight band behind the peak block
-        if (isPeak) {
-          addEl("rect", {
-            x: slotX + 2,
-            y: pad.top,
-            width: Math.max(4, slotW - 4),
-            height: plotH,
-            rx: 6,
-            fill: block.over_limit ? "#fef2f2" : "#eff6ff",
+        try {
+          const res = await fetch("/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              analysis: state.analysis,
+              language: lang,
+              question: question || null,
+            }),
           });
-        }
+          const data = await res.json().catch(() => ({}));
+          if (seq !== state.askSeq) return;
 
-        const beforeColor = block.over_limit ? "#dc2626" : "#1d4ed8";
-
-        if (changed) {
-          // Paired Before vs After bars on blocks affected by the move
-          const pairGap = 3;
-          const barW = Math.max(7, Math.min(18, (slotW * 0.78 - pairGap) / 2));
-          const groupW = barW * 2 + pairGap;
-          const startX = slotX + (slotW - groupW) / 2;
-
-          const yBefore = yScale(block.kva);
-          const hBefore = Math.max(2, pad.top + plotH - yBefore);
-          const beforeRect = addEl("rect", {
-            x: startX,
-            y: yBefore,
-            width: barW,
-            height: hBefore,
-            rx: 3,
-            fill: beforeColor,
-            style: "cursor: pointer;",
-          });
-          beforeRect.addEventListener("click", () => showBlockInspect(block, limit, hasAfter));
-
-          const yAfter = yScale(block.after_kva);
-          const hAfter = Math.max(2, pad.top + plotH - yAfter);
-          const afterRect = addEl("rect", {
-            x: startX + barW + pairGap,
-            y: yAfter,
-            width: barW,
-            height: hAfter,
-            rx: 3,
-            fill: "#16a34a",
-            style: "cursor: pointer;",
-          });
-          afterRect.addEventListener("click", () => showBlockInspect(block, limit, hasAfter));
-
-          // Value labels for changed blocks
-          if (isPeak) {
-            addEl(
-              "text",
-              {
-                x: startX + barW / 2,
-                y: Math.max(14, yBefore - 6),
-                "text-anchor": "middle",
-                "font-size": 11,
-                "font-weight": "700",
-                fill: "#b91c1c",
-              },
-              String(block.kva)
-            );
-            addEl(
-              "text",
-              {
-                x: startX + barW + pairGap + barW / 2,
-                y: Math.max(14, yAfter - 6),
-                "text-anchor": "middle",
-                "font-size": 10.5,
-                "font-weight": "700",
-                fill: "#15803d",
-              },
-              String(block.after_kva)
-            );
-          } else {
-            addEl(
-              "text",
-              {
-                x: startX + barW + pairGap + barW / 2,
-                y: Math.max(14, yAfter - 6),
-                "text-anchor": "middle",
-                "font-size": 10.5,
-                "font-weight": "700",
-                fill: "#15803d",
-              },
-              String(block.after_kva)
-            );
+          if (!res.ok) {
+            el.geminiAnswerText.textContent = "Could not load Gemini explanation.";
+            el.geminiError.textContent =
+              data.detail || "Gemini could not respond right now. All calculated numbers above remain valid.";
+            el.geminiError.hidden = false;
+            return;
           }
-        } else {
-          // Single bar for unchanged blocks
-          const barW = Math.max(8, Math.min(28, slotW * 0.62));
-          const x = slotX + (slotW - barW) / 2;
-          const y = yScale(block.kva);
-          const barH = Math.max(2, pad.top + plotH - y);
 
-          const rect = addEl("rect", {
-            x,
-            y,
-            width: barW,
-            height: barH,
-            rx: 4,
-            fill: beforeColor,
-            opacity: hasAfter ? "0.82" : "1",
-            style: "cursor: pointer;",
-          });
-          rect.addEventListener("click", () => showBlockInspect(block, limit, hasAfter));
-
-          if (isPeak) {
-            addEl(
-              "text",
-              {
-                x: x + barW / 2,
-                y: Math.max(14, y - 6),
-                "text-anchor": "middle",
-                "font-size": 11,
-                "font-weight": "700",
-                fill: block.over_limit ? "#b91c1c" : "#1d4ed8",
-              },
-              String(block.kva)
-            );
+          el.geminiAnswerText.classList.toggle("indic-text", lang !== "English");
+          el.geminiAnswerText.textContent = data.answer || "No explanation returned.";
+          if (data.error) {
+            el.geminiError.textContent = data.error;
+            el.geminiError.hidden = false;
+          }
+        } catch (err) {
+          if (seq !== state.askSeq) return;
+          el.geminiAnswerText.textContent = "Could not connect to Gemini.";
+          el.geminiError.textContent = "All calculated numbers, chart values, and the recommended action above remain valid.";
+          el.geminiError.hidden = false;
+        } finally {
+          if (seq === state.askSeq) {
+            el.btnAskGemini.disabled = false;
           }
         }
+      }
 
-        // X-axis time label
-        if (idx % labelStep === 0 || isPeak) {
-          addEl(
-            "text",
-            {
-              x: slotX + slotW / 2,
-              y: height - 16,
-              "text-anchor": "middle",
-              "font-size": 11,
-              "font-weight": isPeak ? "700" : "500",
-              fill: isPeak ? "#0f172a" : "#64748b",
-            },
-            block.time
-          );
-        }
-      });
-
-      // Contract demand limit line (drawn on top)
-      const limitY = yScale(limit);
-      addEl("line", {
-        x1: pad.left,
-        y1: limitY,
-        x2: width - pad.right,
-        y2: limitY,
-        stroke: "#dc2626",
-        "stroke-width": 2,
-        "stroke-dasharray": "6 4",
-      });
-
-      // Crisp pill label for limit line
-      const labelText = "Limit " + limit + " kVA";
-      const labelW = labelText.length * 6.8 + 14;
-      const labelY = Math.max(pad.top + 4, limitY - 22);
-      addEl("rect", {
-        x: width - pad.right - labelW,
-        y: labelY,
-        width: labelW,
-        height: 19,
-        rx: 9,
-        fill: "#fef2f2",
-        stroke: "#fecaca",
-        "stroke-width": 1,
-      });
-      addEl(
-        "text",
-        {
-          x: width - pad.right - labelW / 2,
-          y: labelY + 13,
-          "text-anchor": "middle",
-          "font-size": 10.5,
-          "font-weight": "700",
-          fill: "#991b1b",
-        },
-        labelText
-      );
-    }
-
-    function setAiLoading(language) {
-      el.aiAnswer.classList.toggle("lang-indic", language !== "English");
-      el.aiAnswer.innerHTML =
-        '<span class="loading-row"><span class="spinner" aria-hidden="true"></span>Asking Gemini in ' +
-        language +
-        "...</span>";
-    }
-
-    async function askGemini(question) {
-      if (!state.analysis) return;
-      const requestId = ++state.askCounter;
-      const language = state.language;
-
-      setAiLoading(language);
-      el.aiNotice.classList.remove("visible");
-      el.aiNotice.textContent = "";
-      el.btnAsk.disabled = true;
-
-      try {
-        const res = await fetch("/ask", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            analysis: state.analysis,
-            language,
-            question: question || null,
-          }),
+      // Language switcher (controls Gemini explanation & Q&A language)
+      el.langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.language = btn.getAttribute("data-lang");
+          el.langButtons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+            if (active) {
+              b.classList.add("bg-primary", "text-on-primary");
+              b.classList.remove("text-on-surface");
+            } else {
+              b.classList.remove("bg-primary", "text-on-primary");
+              b.classList.add("text-on-surface");
+            }
+          });
+          el.geminiLangPill.textContent = state.language;
+          if (state.analysis) {
+            askGemini(el.geminiInput.value.trim() || null);
+          }
         });
-        const data = await res.json().catch(() => ({}));
-        if (requestId !== state.askCounter) return;
+      });
 
-        if (!res.ok) {
-          el.aiAnswer.textContent = "Could not load a Gemini explanation right now.";
-          el.aiNotice.textContent =
-            data.detail || "Please try again. All calculated numbers and recommendations above remain accurate.";
-          el.aiNotice.classList.add("visible");
+      // Tariff collapsible toggle
+      el.btnToggleTariff.addEventListener("click", () => {
+        const expanded = el.btnToggleTariff.getAttribute("aria-expanded") === "true";
+        el.btnToggleTariff.setAttribute("aria-expanded", expanded ? "false" : "true");
+        el.tariffPanel.hidden = expanded;
+        el.tariffChevron.textContent = expanded ? "expand_more" : "expand_less";
+      });
+
+      [el.inputLimit, el.inputPf, el.inputRate, el.inputMultiplier].forEach((inp) => {
+        inp.addEventListener("input", updateTariffModeLabel);
+      });
+
+      el.btnLoadSample.addEventListener("click", () => {
+        state.mode = "sample";
+        state.file = null;
+        el.csvFileInput.value = "";
+        el.fileStatus.textContent = "Loaded: Sample rice mill shift (sample.csv)";
+        runAnalysis();
+      });
+
+      el.btnUploadCsv.addEventListener("click", () => {
+        el.csvFileInput.click();
+      });
+
+      el.csvFileInput.addEventListener("change", (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        state.mode = "file";
+        state.file = file;
+        el.fileStatus.textContent = "Selected file: " + file.name;
+        runAnalysis();
+      });
+
+      el.btnRecalc.addEventListener("click", () => {
+        runAnalysis();
+      });
+
+      el.geminiForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        if (!state.analysis) {
+          showError("Load sample data or upload a CSV file first.");
           return;
         }
-
-        el.aiAnswer.classList.toggle("lang-indic", language !== "English");
-        el.aiAnswer.textContent = data.answer || "No explanation returned.";
-        if (data.error) {
-          el.aiNotice.textContent = data.error;
-          el.aiNotice.classList.add("visible");
-        }
-      } catch (err) {
-        if (requestId !== state.askCounter) return;
-        el.aiAnswer.textContent = "Could not connect to the Gemini explanation service.";
-        el.aiNotice.textContent = "All calculated numbers, chart values, and the recommended move above remain valid.";
-        el.aiNotice.classList.add("visible");
-      } finally {
-        if (requestId === state.askCounter) {
-          el.btnAsk.disabled = false;
-        }
-      }
-    }
-
-    el.btnSample.addEventListener("click", () => {
-      state.mode = "sample";
-      state.file = null;
-      el.csvInput.value = "";
-      el.fileStatus.textContent = "Loaded: Sample rice mill shift (sample.csv)";
-      runAnalysis();
-    });
-
-    el.csvInput.addEventListener("change", (event) => {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      state.mode = "file";
-      state.file = file;
-      el.fileStatus.textContent = "Selected file: " + file.name;
-      runAnalysis();
-    });
-
-    el.btnRecalc.addEventListener("click", () => {
-      runAnalysis();
-    });
-
-    el.langButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.language = btn.dataset.lang;
-        el.langButtons.forEach((b) => b.classList.toggle("active", b === btn));
-        if (state.analysis) {
-          askGemini(el.questionInput.value.trim() || null);
-        }
+        const q = el.geminiInput.value.trim();
+        askGemini(q || null);
       });
-    });
 
-    el.askForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (!state.analysis) {
-        showError("Load sample data or upload a CSV first.");
-        return;
-      }
-      const q = el.questionInput.value.trim();
-      askGemini(q || null);
-    });
-
-    updateSettingsSummary();
+      updateTariffModeLabel();
+    })();
   </script>
 </body>
 </html>
